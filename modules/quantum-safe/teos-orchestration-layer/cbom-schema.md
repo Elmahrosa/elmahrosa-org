@@ -23,6 +23,9 @@ interface CBOM {
     key_size_bits: number | null;
     usage: string;
     crypto_agility_status: "hardcoded" | "configurable" | "abstracted";
+    key_size_bits: number | null; // integer >= 0, or null if not applicable; maps to teos:keySizeBits
+    usage: string;
+    crypto_agility_status: "abstracted" | "hardcoded" | "agile" | "legacy";
     quantum_vulnerable: boolean;
     migration_priority: "P0" | "P1" | "P2" | "P3";
     notes: string;
@@ -56,4 +59,5 @@ interface CBOM {
 
 - This is a SCHEMA + DOCUMENTATION stub only.
 - No scanning tool, no CBOM auto-generation logic, no execution against real repos/keys in this pass.
+- Flag before building the actual scanner — that's a separate scoped task requiring its own review (repo access scope, what gets flagged as "sensitive," false-positive handling).
 - Flag before building the actual scanner — that's a separate scoped task requiring its own review (repo access scope, what gets flagged as "sensitive," false-positive handling).
